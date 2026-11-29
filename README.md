@@ -1,7 +1,8 @@
 # Goose TCM Library
 
 Traditional Chinese medicine, read through modern science. An online book: a catalog by topic with a table of
-contents, not a feed. Public, static, no build step: GitHub Pages serves `main`.
+contents, not a feed. Public, static, no build step: GitHub Pages serves `main` as plain files (`.nojekyll`: without it Jekyll turns every
+Markdown page into HTML and the book cannot fetch its `.md`).
 
 ## Shape
 - `index.html`, `book.css`, `book.js` — one page that renders the contents and whichever page the URL hash names
@@ -23,6 +24,7 @@ Content is posted with `tools/book.py` from a clone that has the repo's deploy k
     python3 tools/book.py section herbs "Herbs"
     python3 tools/book.py list
 
+`tools/live-check.sh` curls every page the live index names and fails if one does not come back as Markdown.
 `node --test test/` checks that the index matches the pages, that every named image exists, and that the Kidney
 page still carries its text verbatim. Layout, theme and code change through devops the git way; the posting tool
 refuses to commit anything outside `pages/`.
