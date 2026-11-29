@@ -13,6 +13,7 @@ so layout, theme and code stay with devops.
   book.py section organs "Organs"            # add a section, or rename one
   book.py list
   book.py index                              # rebuild pages/index.json from the pages, publish nothing
+  book.py reset                              # discard uncommitted changes in the clone after a refused run
   Any publishing command takes --no-push (commit locally, look, push later with `git push` in the clone).
 
 The body is Markdown: headings (#, ##), paragraphs, numbered and bulleted lists, **bold**, *italic*, [links](url),
@@ -47,7 +48,8 @@ def git(*args, check=True, capture=True):
                        stdout=subprocess.PIPE if capture else None, stderr=subprocess.STDOUT if capture else None)
     if check and r.returncode:
         die(f"git {' '.join(args)} failed:\n{(r.stdout or '').strip()}")
-    return (r.stdout or "").strip()
+    # rstrip only: `git status --porcelain` lines start with the status columns, a leading space is part of them
+    return (r.stdout or "").rstrip("\n")
 
 
 def ensure_repo():
@@ -60,7 +62,7 @@ def ensure_repo():
         if r.returncode:
             die(f"clone failed:\n{r.stdout.strip()}")
     if git("status", "--porcelain"):
-        die(f"the clone at {REPO} has uncommitted changes; fix or `git -C {REPO} checkout -- .` first")
+        die(f"the clone at {REPO} has uncommitted changes (a refused or interrupted run); `book.py reset` discards them")
     git("pull", "-q", "--ff-only")
 
 
@@ -169,8 +171,7 @@ def build_index():
 
 # ---- publish: only pages/ may change ----
 def publish(message, no_push):
-    changed = [l[3:] for l in git("status", "--porcelain").splitlines()]
-    changed = [c.split(" -> ")[-1] for c in changed]
+    changed = [l[3:].split(" -> ")[-1].strip('"') for l in git("status", "--porcelain").splitlines() if l.strip()]
     outside = [c for c in changed if not c.startswith(PAGES + "/")]
     if outside:
         die(f"refusing: changes outside {PAGES}/ — {', '.join(outside)}. Nothing committed; the tree at {REPO} is left as is.")
@@ -308,6 +309,15 @@ def cmd_list(a):
     print(SITE)
 
 
+def cmd_reset(a):
+    """Discard uncommitted changes in the clone (after a refused run) and come back to the published state."""
+    if not os.path.isdir(os.path.join(REPO, ".git")):
+        die(f"no clone at {REPO}")
+    git("checkout", "-q", "--", ".")
+    git("clean", "-qfd", "--", PAGES)
+    print(f"book: {REPO} is back at {git('rev-parse', '--short', 'HEAD')}; " + ("clean" if not git("status", "--porcelain") else "still dirty outside pages/: " + git("status", "--porcelain")))
+
+
 def cmd_index(a):
     # a local rebuild: no pull, no clean-tree demand, so it also serves the repo's own checkout and the tests
     build_index()
@@ -343,6 +353,7 @@ def main():
     p = sub.add_parser("section"); common(p); p.add_argument("id"); p.add_argument("title"); p.set_defaults(fn=cmd_section)
     p = sub.add_parser("list"); p.set_defaults(fn=cmd_list)
     p = sub.add_parser("index"); p.set_defaults(fn=cmd_index)
+    p = sub.add_parser("reset"); p.set_defaults(fn=cmd_reset)
     a = ap.parse_args()
     a.fn(a)
 
