@@ -1,0 +1,23 @@
+{
+  "generated": "2026-11-29T18:04Z",
+  "sections": [
+    {
+      "id": "organs",
+      "title": "Organs",
+      "pages": [
+        {
+          "id": "organs/the-kidney",
+          "slug": "the-kidney",
+          "title": "The Kidney",
+          "summary": "TCM's \"Kidney\" is about 60% kidney + adrenal + gonad, an endocrine cluster that it treated as one organ.",
+          "added": "2026-11-29",
+          "updated": "2026-11-29",
+          "image": "img/kidney-organ-functions.jpg",
+          "caption": "Kidney organ functions, the ten classical lines. Slide from a Study Acupuncture lesson on YouTube.",
+          "alt": "Slide listing the ten functions of the Kidney in traditional Chinese medicine",
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

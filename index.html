@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goose TCM Library</title>
+<meta name="description" content="Traditional Chinese medicine, read through modern science. A catalog by topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">Goose TCM Library</div>
+    <h1 id="title">Contents</h1>
+    <p class="lede">Traditional Chinese medicine, read through modern science. A catalog by topic, not a feed: each page keeps its date, the order is the book's.</p>
+  </header>
+
+  <div class="book">
+    <aside class="side">
+      <details id="tocbox" open>
+        <summary>Contents</summary>
+        <nav id="toc" aria-label="Table of contents"></nav>
+      </details>
+      <label class="search"><span>Search</span><input id="search" type="search" placeholder="kidney, marrow, qi…" autocomplete="off"></label>
+      <div id="results" class="results" hidden></div>
+    </aside>
+
+    <main id="page" class="home"><p class="empty">Loading the book…</p></main>
+  </div>
+
+  <footer>
+    <div><b>How to read a page.</b> Each classical line is followed by its closest modern parallel and a rating of how good the fit is: a direct hit, strong, medium, weak, or a metaphor.</div>
+    <div>Notes for reading, not medical advice.</div>
+  </footer>
+</div>
+<script src="book.js"></script>
+</body>
+</html>
