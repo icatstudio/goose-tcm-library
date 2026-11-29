@@ -6,7 +6,7 @@ Here are the ten lines, each with its modern parallel and my rating of how good 
 
 3. Governs water. DIRECT HIT. That is plain renal physiology: filtration, ADH, aldosterone.
 
-4. Receives qi (in TCM the kidney "grasps" the breath that the lungs take in). MEDIUM. The kidney balances blood acid against breathing by holding or releasing bicarbonate. EPO sets how much oxygen the blood can carry. And adrenal hormones (adrenaline, cortisol) open the airways, which is why asthma drugs copy them.
+4. Receives qi (in TCM the kidney "grasps" the breath that the lungs take in). STRONG. Blood pressure runs on a kidney-lung loop. The kidney releases renin. The lungs hold most of the body's ACE, which makes angiotensin II. Angiotensin II tells the adrenals to release aldosterone, and aldosterone tells the kidney to keep salt and water. So the kidney starts the signal, the lungs finish it, and it comes back to the kidney. When the kidneys fail, fluid backs up into the lungs and breath gets short. The kidney also balances blood acid against breathing by holding or releasing bicarbonate, and EPO sets how much oxygen the blood can carry.
 
 5. Opens into the ears. SURPRISINGLY STRONG. Alport syndrome is one collagen gene defect that causes both kidney failure and deafness. Some drugs (loop diuretics, aminoglycoside antibiotics) damage both organs, because the inner ear and the kidney use the same ion pumps.
 
